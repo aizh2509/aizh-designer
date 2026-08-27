@@ -1,0 +1,461 @@
+/* ============================================================================
+   Aizh_дизайнер — стили компонентов дизайн-системы (UI-kit).
+   Все значения — только через токены из styles/tokens.css.
+   ========================================================================== */
+
+/* --- Button ---------------------------------------------------------------- */
+.ds-btn {
+  --_bg: var(--accent);
+  --_fg: var(--text-on-accent);
+  --_bd: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: 0.9em 1.6em;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--_fg);
+  background: var(--_bg);
+  border: 1px solid var(--_bd);
+  border-radius: var(--r-pill);
+  transition: transform var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+  white-space: nowrap;
+  user-select: none;
+}
+.ds-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.ds-btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+.ds-btn:disabled,
+.ds-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  pointer-events: none;
+  box-shadow: none;
+}
+.ds-btn--secondary {
+  --_bg: transparent;
+  --_fg: var(--text);
+  --_bd: var(--surface-border);
+}
+.ds-btn--secondary:hover {
+  --_bg: var(--bg-sunken);
+  background: var(--bg-sunken);
+  border-color: var(--text-subtle);
+}
+.ds-btn--ghost {
+  --_bg: transparent;
+  --_fg: var(--text-muted);
+  --_bd: transparent;
+  padding-inline: 0.6em;
+}
+.ds-btn--ghost:hover {
+  --_fg: var(--text);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+}
+.ds-btn--lg {
+  font-size: var(--fs-body);
+  padding: 1.05em 2em;
+}
+.ds-btn--block {
+  width: 100%;
+}
+
+/* --- Badge --------------------------------------------------------------- */
+.ds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 0.3em 0.75em;
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+.ds-badge--neutral {
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  border-color: var(--surface-border);
+}
+.ds-badge--sage {
+  background: var(--c-sage-100);
+  color: var(--c-sage-500);
+  border-color: color-mix(in srgb, var(--c-sage-500) 30%, transparent);
+}
+
+/* --- Field (обёртка ввода) -------------------------------------------- */
+.ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.ds-field__label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--text);
+}
+.ds-field__hint {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+.ds-field__error {
+  font-size: var(--fs-small);
+  color: var(--c-danger);
+}
+.ds-input {
+  width: 100%;
+  padding: 0.85em 1em;
+  font-size: var(--fs-body);
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-sm);
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+.ds-input::placeholder {
+  color: var(--text-subtle);
+}
+.ds-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+.ds-input[aria-invalid='true'] {
+  border-color: var(--c-danger);
+}
+.ds-input--with-suffix {
+  padding-right: 3.2em;
+}
+.ds-input-wrap {
+  position: relative;
+}
+.ds-input-wrap__suffix {
+  position: absolute;
+  right: 1em;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: var(--fs-small);
+  color: var(--text-subtle);
+  pointer-events: none;
+}
+
+/* --- Slider ---------------------------------------------------------- */
+.ds-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.ds-slider__value {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  color: var(--text);
+}
+.ds-slider__value small {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  color: var(--text-muted);
+  margin-left: 0.35em;
+}
+.ds-slider input[type='range'] {
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--bg-sunken);
+  border: 1px solid var(--surface-border);
+}
+.ds-slider input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.ds-slider input[type='range']::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+.ds-slider input[type='range']::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+}
+.ds-slider input[type='range']:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+.ds-slider__scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-caption);
+  color: var(--text-subtle);
+}
+
+/* --- Stepper ------------------------------------------------------- */
+.ds-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-2);
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-pill);
+}
+.ds-stepper__btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: var(--fs-h4);
+  line-height: 1;
+  color: var(--text);
+  background: var(--bg-sunken);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+.ds-stepper__btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+.ds-stepper__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.ds-stepper__value {
+  min-width: 3ch;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-h4);
+}
+
+/* --- ChoiceCard (single / multi) -------------------------------- */
+.ds-choices {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.ds-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.ds-choice:hover {
+  border-color: var(--text-subtle);
+  transform: translateY(-2px);
+}
+.ds-choice__mark {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--surface-border);
+  display: grid;
+  place-items: center;
+  transition: all var(--dur-fast) var(--ease-out);
+}
+.ds-choice--radio .ds-choice__mark {
+  border-radius: 50%;
+}
+.ds-choice__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ds-choice__label {
+  font-weight: 600;
+  font-size: var(--fs-small);
+}
+.ds-choice__caption {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+.ds-choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ds-choice:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.ds-choice:has(input:checked) .ds-choice__mark {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-accent);
+}
+.ds-choice:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* --- StyleCard --------------------------------------------------- */
+.ds-style-grid {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.ds-style-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+.ds-style-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.ds-style-card:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.ds-style-card:has(input:focus-visible) {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+.ds-style-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ds-style-card__swatch {
+  height: 132px;
+  display: flex;
+}
+.ds-style-card__swatch span {
+  flex: 1;
+}
+.ds-style-card__check {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: all var(--dur-fast) var(--ease-out);
+  box-shadow: var(--shadow-sm);
+}
+.ds-style-card:has(input:checked) .ds-style-card__check {
+  opacity: 1;
+  transform: scale(1);
+}
+.ds-style-card__body {
+  padding: var(--sp-4) var(--sp-5) var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.ds-style-card__name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lead);
+  color: var(--text);
+}
+.ds-style-card__tagline {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* --- ProgressBar ----------------------------------------------- */
+.ds-progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.ds-progress__track {
+  height: 4px;
+  border-radius: var(--r-pill);
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+.ds-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+.ds-progress__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* --- Callout / дисклеймер (PRD §11) --------------------------- */
+.ds-callout {
+  display: flex;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-md);
+  background: var(--bg-sunken);
+  border: 1px solid var(--surface-border);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.ds-callout__icon {
+  flex: none;
+  color: var(--accent);
+}
+.ds-callout--warning {
+  background: color-mix(in srgb, var(--c-warning) 12%, var(--bg));
+  border-color: color-mix(in srgb, var(--c-warning) 35%, transparent);
+  color: color-mix(in srgb, var(--c-warning) 75%, var(--text));
+}
+
+/* --- Card (общий контейнер) --------------------------------- */
+.ds-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-6);
+}
+.ds-card--pad-lg {
+  padding: var(--sp-7);
+}

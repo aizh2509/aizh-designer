@@ -1,0 +1,122 @@
+/* ============================================================================
+   Immersive-флоу опроса (PRD §10): полноэкранные шаги, mobile-first.
+   ========================================================================== */
+
+.survey {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.survey__topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  padding: var(--sp-4) var(--gutter);
+  border-bottom: 1px solid var(--surface-border);
+}
+.survey__topbar .brand {
+  flex: none;
+}
+.survey__topbar .ds-progress {
+  flex: 1;
+  max-width: 520px;
+}
+.survey__exit {
+  flex: none;
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+.survey__exit:hover {
+  color: var(--text);
+}
+
+.survey__stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: var(--sp-7) var(--gutter);
+}
+
+.survey-step {
+  width: 100%;
+  max-width: var(--container-narrow);
+  animation: survey-in var(--dur-slow) var(--ease-out);
+}
+@keyframes survey-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.survey-step__eyebrow {
+  margin-bottom: var(--sp-3);
+}
+.survey-step__title {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--sp-3);
+}
+.survey-step__hint {
+  color: var(--text-muted);
+  margin-bottom: var(--sp-6);
+  max-width: 52ch;
+}
+.survey-step__control {
+  margin-top: var(--sp-4);
+}
+
+.survey__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding: var(--sp-5) var(--gutter);
+  border-top: 1px solid var(--surface-border);
+  position: sticky;
+  bottom: 0;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.survey__footer-hint {
+  font-size: var(--fs-caption);
+  color: var(--text-subtle);
+}
+
+.survey-boolean {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.survey-boolean__row {
+  display: flex;
+  gap: var(--sp-3);
+}
+
+/* Экран завершения */
+.survey-done {
+  text-align: center;
+  max-width: 46ch;
+}
+.survey-done h2 {
+  font-size: var(--fs-h2);
+  margin-bottom: var(--sp-4);
+}
+.survey-done p {
+  color: var(--text-muted);
+  margin-bottom: var(--sp-6);
+}
+
+@media (max-width: 640px) {
+  .survey-step__title {
+    font-size: var(--fs-h3);
+  }
+  .survey__topbar .brand span:not(.brand__mark) {
+    display: none;
+  }
+}

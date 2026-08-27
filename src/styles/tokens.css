@@ -1,0 +1,149 @@
+/* ============================================================================
+   Aizh_дизайнер — дизайн-токены (UI-kit)
+   Единый источник правды для типографики, цвета, отступов, радиусов, теней
+   и движения. Правило PRD §10: премиальная подача студии дизайна —
+   крупная типографика, много воздуха, сдержанная палитра.
+   ========================================================================== */
+
+:root {
+  /* --- Палитра: «бумага и чернила» + тёплый глиняный акцент -------------- */
+  --c-ink-900: #12100e; /* почти чёрный, тёплый */
+  --c-ink-800: #1d1a16;
+  --c-ink-700: #2c2721;
+  --c-ink-500: #5c534a;
+  --c-ink-400: #837a6f;
+
+  --c-paper-000: #ffffff;
+  --c-paper-050: #faf7f1; /* основной фон */
+  --c-paper-100: #f2ece1;
+  --c-paper-200: #e9e2d6;
+  --c-paper-300: #ddd3c3;
+
+  --c-clay-600: #a85a37; /* акцент — тёмный */
+  --c-clay-500: #c9744d; /* акцент — основной */
+  --c-clay-300: #e6b79c; /* акцент — светлый */
+  --c-clay-050: #f8ece3; /* акцент — фон */
+
+  --c-sage-500: #6f7d63; /* вторичный акцент — приглушённый зелёный */
+  --c-sage-100: #e4e8dd;
+
+  --c-success: #4b7d5b;
+  --c-warning: #b8862f;
+  --c-danger: #b3462f;
+
+  /* --- Семантические роли (светлая тема по умолчанию) -------------------- */
+  --bg: var(--c-paper-050);
+  --bg-elevated: var(--c-paper-000);
+  --bg-sunken: var(--c-paper-100);
+  --surface-border: var(--c-paper-300);
+
+  --text: var(--c-ink-900);
+  --text-muted: var(--c-ink-500);
+  --text-subtle: var(--c-ink-400);
+  --text-on-accent: var(--c-paper-050);
+
+  --accent: var(--c-clay-500);
+  --accent-hover: var(--c-clay-600);
+  --accent-soft: var(--c-clay-050);
+  --accent-ring: color-mix(in srgb, var(--c-clay-500) 45%, transparent);
+
+  --focus-ring: color-mix(in srgb, var(--c-clay-500) 55%, transparent);
+
+  /* --- Типографика ----------------------------------------------------- */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica,
+    Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'JetBrains Mono',
+    Menlo, Consolas, monospace;
+
+  /* Модульная шкала (1.25 — мажорная терция), базовый размер 16px */
+  --fs-caption: 0.75rem; /* 12 */
+  --fs-small: 0.875rem; /* 14 */
+  --fs-body: 1rem; /* 16 */
+  --fs-lead: 1.25rem; /* 20 */
+  --fs-h4: 1.5rem; /* 24 */
+  --fs-h3: 1.953rem; /* ~31 */
+  --fs-h2: 3.052rem; /* ~49 */
+  --fs-h1: 4.768rem; /* ~76 */
+  --fs-display: clamp(3rem, 9vw, 7.45rem);
+
+  --lh-tight: 1.08;
+  --lh-heading: 1.16;
+  --lh-body: 1.6;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.12em;
+
+  /* --- Пространство (шаг 4px) ---------------------------------------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --sp-9: 6rem;
+  --sp-10: 8rem;
+
+  --container-max: 1200px;
+  --container-narrow: 760px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+
+  /* --- Радиусы ------------------------------------------------------- */
+  --r-xs: 4px;
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  /* --- Тени (мягкие, тёплые) --------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(30, 22, 14, 0.06),
+    0 2px 8px rgba(30, 22, 14, 0.05);
+  --shadow-md: 0 4px 12px rgba(30, 22, 14, 0.08),
+    0 12px 32px rgba(30, 22, 14, 0.08);
+  --shadow-lg: 0 12px 28px rgba(30, 22, 14, 0.12),
+    0 32px 64px rgba(30, 22, 14, 0.12);
+
+  /* --- Движение (§10: плавные микроанимации) --------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+
+  --z-header: 100;
+  --z-overlay: 900;
+  --z-modal: 1000;
+  --z-toast: 1100;
+}
+
+/* Тёмная тема — для страницы отчёта / демонстраций клиенту (§10) */
+[data-theme='dark'] {
+  --bg: var(--c-ink-900);
+  --bg-elevated: var(--c-ink-800);
+  --bg-sunken: #0d0b09;
+  --surface-border: var(--c-ink-700);
+
+  --text: var(--c-paper-100);
+  --text-muted: #a99e90;
+  --text-subtle: #7d7264;
+  --text-on-accent: var(--c-ink-900);
+
+  --accent: var(--c-clay-500);
+  --accent-hover: var(--c-clay-300);
+  --accent-soft: rgba(201, 116, 77, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

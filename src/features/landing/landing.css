@@ -1,0 +1,188 @@
+/* ============================================================================
+   Лендинг Aizh_дизайнер. Премиальная подача студии (PRD §10):
+   крупная типографика, воздух, плавные микроанимации.
+   ========================================================================== */
+
+.landing section {
+  padding-block: var(--sp-9);
+}
+
+/* --- Hero ------------------------------------------------------------- */
+.hero {
+  padding-top: var(--sp-9);
+  padding-bottom: var(--sp-10);
+}
+.hero__eyebrow {
+  margin-bottom: var(--sp-5);
+}
+.hero__title {
+  font-size: var(--fs-display);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+.hero__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+.hero__lead {
+  margin-top: var(--sp-6);
+  max-width: 52ch;
+}
+.hero__actions {
+  margin-top: var(--sp-7);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  align-items: center;
+}
+.hero__meta {
+  margin-top: var(--sp-6);
+  font-size: var(--fs-small);
+  color: var(--text-subtle);
+}
+
+.hero__frame {
+  margin-top: var(--sp-8);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elevated);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.hero__frame-bar {
+  display: flex;
+  gap: 6px;
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--surface-border);
+}
+.hero__frame-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--surface-border);
+}
+.hero__frame-canvas {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  min-height: 320px;
+}
+.hero__plan {
+  position: relative;
+  background: repeating-linear-gradient(
+      0deg,
+      transparent 0 23px,
+      color-mix(in srgb, var(--surface-border) 55%, transparent) 23px 24px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 23px,
+      color-mix(in srgb, var(--surface-border) 55%, transparent) 23px 24px
+    );
+}
+.hero__plan::before,
+.hero__plan::after {
+  content: '';
+  position: absolute;
+  border: 2px solid var(--text);
+  border-radius: 3px;
+}
+.hero__plan::before {
+  inset: 16% 34% 30% 12%;
+}
+.hero__plan::after {
+  inset: 20% 12% 44% 62%;
+  border-color: var(--accent);
+}
+.hero__swatches {
+  display: flex;
+  flex-direction: column;
+}
+.hero__swatches span {
+  flex: 1;
+}
+
+/* --- Общий заголовок секции ------------------------------------- */
+.section-head {
+  max-width: 46ch;
+  margin-bottom: var(--sp-7);
+}
+.section-head p {
+  margin-top: var(--sp-3);
+  color: var(--text-muted);
+}
+
+/* --- Шаги ------------------------------------------------------- */
+.steps {
+  display: grid;
+  gap: var(--sp-5);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  counter-reset: step;
+}
+.step {
+  padding: var(--sp-5);
+  border-top: 2px solid var(--text);
+}
+.step__num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--accent);
+}
+.step h3 {
+  font-size: var(--fs-h4);
+  margin: var(--sp-3) 0 var(--sp-2);
+}
+.step p {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* --- Что вы получите (4 направления) --------------------------- */
+.deliverables {
+  display: grid;
+  gap: var(--sp-4);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.deliverable {
+  padding: var(--sp-6);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-lg);
+  background: var(--bg-elevated);
+  transition: transform var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+}
+.deliverable:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.deliverable__icon {
+  font-size: var(--fs-h3);
+}
+.deliverable h3 {
+  font-size: var(--fs-lead);
+  margin: var(--sp-3) 0 var(--sp-2);
+}
+.deliverable p {
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+/* --- Полоса стилей ------------------------------------------- */
+.style-strip {
+  background: var(--bg-sunken);
+  border-block: 1px solid var(--surface-border);
+}
+
+/* --- CTA консультация -------------------------------------- */
+.cta-band {
+  text-align: center;
+}
+.cta-band h2 {
+  max-width: 20ch;
+  margin-inline: auto;
+}
+.cta-band p {
+  max-width: 44ch;
+  margin: var(--sp-4) auto var(--sp-6);
+  color: var(--text-muted);
+}

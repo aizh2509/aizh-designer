@@ -1,0 +1,115 @@
+/* Витрина дизайн-системы. */
+
+.uikit {
+  padding-block: var(--sp-8) var(--sp-9);
+}
+.uikit__header {
+  margin-bottom: var(--sp-8);
+}
+.uikit__header h1 {
+  margin-block: var(--sp-3);
+}
+
+.uikit-section {
+  padding-block: var(--sp-7);
+  border-top: 1px solid var(--surface-border);
+}
+.uikit-section > h2 {
+  font-size: var(--fs-h3);
+  margin-bottom: var(--sp-5);
+}
+.uikit-section__note {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  max-width: 60ch;
+  margin-bottom: var(--sp-5);
+}
+
+.uikit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-4);
+  align-items: center;
+}
+.uikit-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-5);
+  max-width: 640px;
+}
+
+/* Цветовая палитра */
+.swatch-grid {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.swatch {
+  border: 1px solid var(--surface-border);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.swatch__chip {
+  height: 72px;
+}
+.swatch__meta {
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-caption);
+}
+.swatch__meta b {
+  display: block;
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+.swatch__meta span {
+  color: var(--text-subtle);
+}
+
+/* Типографическая шкала */
+.type-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-4);
+  padding-block: var(--sp-2);
+  border-bottom: 1px dashed var(--surface-border);
+}
+.type-row__token {
+  flex: none;
+  width: 8ch;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--text-subtle);
+}
+
+/* Отступы */
+.space-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+.space-row__bar {
+  height: 16px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: var(--r-xs);
+}
+
+.radius-row {
+  display: flex;
+  gap: var(--sp-4);
+  flex-wrap: wrap;
+}
+.radius-box {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-sunken);
+  border: 1px solid var(--surface-border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
